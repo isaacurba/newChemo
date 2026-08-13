@@ -1,17 +1,12 @@
 package ng.pharmacy.data.repositories;
 
 import ng.pharmacy.data.models.Medicine;
+import org.springframework.data.mongodb.repository.MongoRepository;
+
 import java.util.List;
 
-public interface MedicineRepo {
+public interface MedicineRepo extends MongoRepository<Medicine, String> {
 
-    Medicine save(Medicine medicine);
-    Medicine findById(int id);
-    List<Medicine> findAll();
     List<Medicine> searchByBrandName(String brandName);
     List<Medicine> searchByGenericName(String genericName);
-    void deleteById(int id);
-    int count();
-    void clear();
-
 }

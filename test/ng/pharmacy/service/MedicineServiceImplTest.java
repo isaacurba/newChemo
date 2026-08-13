@@ -1,28 +1,32 @@
 package ng.pharmacy.service;
 
 import ng.pharmacy.data.repositories.MedicineRepo;
-import ng.pharmacy.data.repositories.MedicineRepoImpl;
-import ng.pharmacy.data.repositories.UserRepoImpl;
 import ng.pharmacy.data.repositories.UserRepository;
-import ng.pharmacy.dto.request.MedicineServiceRequests.AddMedicineRequest;
+import ng.pharmacy.dto.request.medicineServiceRequests.AddMedicineRequest;
+import ng.pharmacy.dto.request.medicineServiceRequests.SearchMedicineByBrandNameRequest;
+import ng.pharmacy.dto.request.medicineServiceRequests.SearchMedicineByGenericNameRequest;
 import ng.pharmacy.dto.request.authServiceRequests.LoginChemistRequest;
 import ng.pharmacy.dto.request.authServiceRequests.RegisterChemistRequest;
 import ng.pharmacy.dto.response.medicineServiceResponse.AddMedicineResponse;
+import ng.pharmacy.dto.response.medicineServiceResponse.SearchMedicineByBrandNameResponse;
+import ng.pharmacy.dto.response.medicineServiceResponse.SearchMedicineByGenericNameResponse;
 import ng.pharmacy.exceptions.InvalidPasswordException;
 import ng.pharmacy.exceptions.UserNotLoggedInException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class MedicineServiceImplTest {
+public class MedicineServiceImplTest {
 
     private MedicineRepo medicineRepo;
     private MedicineService medicineService;
     private AddMedicineRequest medicineRequest;
     private AuthService authService;
+    private UserRepository userRepo;
 
     private void registerChemist() {
 
@@ -52,7 +56,7 @@ class MedicineServiceImplTest {
 
     @BeforeEach
     public void setUp() {
-        UserRepository userRepo = new UserRepoImpl();
+        userRepo = new UserRepoImpl();
         medicineRepo = new MedicineRepoImpl();
 
         authService = new AuthServiceImp(userRepo);
@@ -133,6 +137,86 @@ class MedicineServiceImplTest {
 
         assertThrows(UserNotLoggedInException.class, () -> medicineService.addMedicine(medicineRequest));
     }
+
+    @Test
+    public void searchMedicineByBrandNameReturnsMedicine_Test() throws InvalidPasswordException {
+
+
+        registerAndLoginChemist();
+        medicineRequest.setUserName("username");
+        medicineRequest.setBrandName("Panadol");
+        medicineRequest.setGenericName("Paracetamol");
+        medicineRequest.setStrength(500);
+        medicineRequest.setDosageForm("Tablet");
+        medicineRequest.setManufacturer("GSK");
+        medicineRequest.setBatchNumber(12345);
+        medicineRequest.setManufactureDate(LocalDate.of(2025, 1, 1));
+        medicineRequest.setExpiryDate(LocalDate.of(2028, 1, 1));
+        medicineRequest.setUnitPrice(500);
+        medicineRequest.setQuantityInStock(100);
+
+        medicineService.addMedicine(medicineRequest);
+
+        SearchMedicineByBrandNameRequest searchRequest = new SearchMedicineByBrandNameRequest();
+
+        searchRequest.setBrandName("Panadol");
+
+        List<SearchMedicineByBrandNameResponse> responses = medicineService.searchByBrandName(searchRequest);
+
+        assertEquals(1, responses.size());
+        SearchMedicineByBrandNameResponse response = responses.get(0);
+
+        assertEquals("Paracetamol", response.getGenericName());
+        assertEquals(500, response.getStrength());
+        assertEquals("Tablet", response.getDosageForm());
+        assertEquals(100, response.getQuantityInStock());
+    }
+
+    @Test
+    public void searchMedicineByBrandNameThatDoesNotExistReturnsEmptyList_Test() {
+
+        SearchMedicineByBrandNameRequest searchRequest = new SearchMedicineByBrandNameRequest();
+
+        searchRequest.setBrandName("UnknownMedicine");
+
+        List<SearchMedicineByBrandNameResponse> responses = medicineService.searchByBrandName(searchRequest);
+
+        assertTrue(responses.isEmpty());
+    }
+
+    @Test
+    public void searchMedicineByGenericNameReturnsMedicine_Test() throws InvalidPasswordException {
+
+        registerAndLoginChemist();
+
+        medicineRequest.setUserName("username");
+        medicineRequest.setBrandName("Panadol");
+        medicineRequest.setGenericName("Paracetamol");
+        medicineRequest.setStrength(500);
+        medicineRequest.setDosageForm("Tablet");
+        medicineRequest.setManufacturer("GSK");
+        medicineRequest.setBatchNumber(12345);
+        medicineRequest.setManufactureDate(LocalDate.of(2025, 1, 1));
+        medicineRequest.setExpiryDate(LocalDate.of(2028, 1, 1));
+        medicineRequest.setUnitPrice(500);
+        medicineRequest.setQuantityInStock(100);
+
+        medicineService.addMedicine(medicineRequest);
+
+        SearchMedicineByGenericNameRequest searchRequest = new SearchMedicineByGenericNameRequest();
+
+        searchRequest.setGenericName("Paracetamol");
+
+        List<SearchMedicineByGenericNameResponse> responses = medicineService.searchByGenericName(searchRequest);
+
+        assertEquals(1, responses.size());
+        SearchMedicineByGenericNameResponse response = responses.get(0);
+
+        assertEquals("Paracetamol", response.getGenericName());
+        assertEquals(500, response.getStrength());
+        assertEquals("Tablet", response.getDosageForm());
+    }
+
 
 
 

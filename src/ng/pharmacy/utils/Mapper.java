@@ -2,12 +2,12 @@ package ng.pharmacy.utils;
 
 import ng.pharmacy.data.models.Medicine;
 import ng.pharmacy.data.models.User;
-import ng.pharmacy.dto.request.MedicineServiceRequests.AddMedicineRequest;
+import ng.pharmacy.dto.request.medicineServiceRequests.AddMedicineRequest;
 import ng.pharmacy.dto.request.authServiceRequests.RegisterChemistRequest;
 import ng.pharmacy.dto.response.authServiceResponse.LoginChemistResponse;
 import ng.pharmacy.dto.response.authServiceResponse.LogoutChemistResponse;
 import ng.pharmacy.dto.response.authServiceResponse.RegisterChemistResponse;
-import ng.pharmacy.dto.response.medicineServiceResponse.AddMedicineResponse;
+import ng.pharmacy.dto.response.medicineServiceResponse.*;
 
 public class Mapper {
 
@@ -59,6 +59,7 @@ public class Mapper {
 
     public static AddMedicineResponse mapToMedicineResponse(Medicine medicine) {
 
+        if (medicine == null) return null;
         AddMedicineResponse response = new AddMedicineResponse();
 
         response.setId(medicine.getId());
@@ -68,4 +69,38 @@ public class Mapper {
 
         return response;
     }
+
+    public static SearchMedicineByBrandNameResponse mapToSearchMedicineBrandNameResponse(Medicine medicine) {
+
+        if (medicine == null) return null;
+        SearchMedicineByBrandNameResponse response = new SearchMedicineByBrandNameResponse();
+
+        response.setId(medicine.getId());
+        response.setBrandName(medicine.getBrandName());
+        response.setGenericName(medicine.getGenericName());
+        response.setStrength(medicine.getStrength());
+        response.setDosageForm(medicine.getDosageForm());
+        response.setManufacturer(medicine.getManufacturer());
+        response.setUnitPrice(medicine.getUnitPrice());
+        response.setQuantityInStock(medicine.getQuantityInStock());
+
+        return response;
+    }
+
+    public static SearchMedicineByGenericNameResponse mapToSearchMedicineGenericNameResponse(Medicine medicine) {
+
+        SearchMedicineByGenericNameResponse response = new SearchMedicineByGenericNameResponse();
+
+        response.setId(medicine.getId());
+        response.setBrandName(medicine.getBrandName());
+        response.setGenericName(medicine.getGenericName());
+        response.setStrength(medicine.getStrength());
+        response.setDosageForm(medicine.getDosageForm());
+        response.setManufacturer(medicine.getManufacturer());
+        response.setUnitPrice(medicine.getUnitPrice());
+        response.setQuantityInStock(medicine.getQuantityInStock());
+
+        return response;
+    }
+
 }

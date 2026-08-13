@@ -1,12 +1,12 @@
-package ng.pharmacy.dto.request.MedicineServiceRequests;
+package ng.pharmacy.dto.response.medicineServiceResponse;
 
 import java.time.LocalDate;
 
-public class AddMedicineRequest {
+public class ViewMedicineDetailsResponse {
 
-    private String userName;
-    private String genericName;
+    private int id;
     private String brandName;
+    private String genericName;
     private int strength;
     private String dosageForm;
     private String manufacturer;
@@ -16,19 +16,12 @@ public class AddMedicineRequest {
     private int unitPrice;
     private int quantityInStock;
 
-    public String getUserName() {
-        return userName;
-    }
-    public void setUserName(String userName) {
-        this.userName = userName;
+    public int getId() {
+        return id;
     }
 
-    public String getGenericName() {
-        return genericName;
-    }
-
-    public void setGenericName(String genericName) {
-        this.genericName = genericName;
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getBrandName() {
@@ -37,6 +30,14 @@ public class AddMedicineRequest {
 
     public void setBrandName(String brandName) {
         this.brandName = brandName;
+    }
+
+    public String getGenericName() {
+        return genericName;
+    }
+
+    public void setGenericName(String genericName) {
+        this.genericName = genericName;
     }
 
     public int getStrength() {

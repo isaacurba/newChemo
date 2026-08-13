@@ -1,7 +1,6 @@
 package ng.pharmacy.service;
 
 import ng.pharmacy.data.models.User;
-import ng.pharmacy.data.repositories.UserRepoImpl;
 import ng.pharmacy.data.repositories.UserRepository;
 import ng.pharmacy.dto.request.authServiceRequests.LoginChemistRequest;
 import ng.pharmacy.dto.request.authServiceRequests.LogoutChemistRequest;
@@ -13,13 +12,15 @@ import ng.pharmacy.exceptions.InvalidPasswordException;
 import ng.pharmacy.exceptions.UserExistException;
 import ng.pharmacy.exceptions.UserNotFoundException;
 import ng.pharmacy.utils.Mapper;
+import org.springframework.stereotype.Service;
 
+@Service
 public class AuthServiceImp implements AuthService {
 
-    private final UserRepoImpl userRepo;
+    private final UserRepository userRepo;
 
     public AuthServiceImp(UserRepository userRepo) {
-        this.userRepo = new UserRepoImpl();
+        this.userRepo = userRepo;
     }
 
     @Override
@@ -41,11 +42,11 @@ public class AuthServiceImp implements AuthService {
 
 
     @Override
-    public LoginChemistResponse loginChemist(LoginChemistRequest request) throws InvalidPasswordException {
+    public LoginChemistResponse loginChemist(LoginChemistRequest request){
         User user = userRepo.findByUsername(request.getUserName());
-        if (user == null) throw new UserNotFoundException(STR."UserInvalidPasswordException with \{request.getUserName()} does not exist");
-        if (!user.getPassword().equals(request.getPassword())) throw new InvalidPasswordException();
-        user.setIsLoggedIn(true);
+        if (user == null) throw new UserNotFoundException("UserInvalidPasswordException with " + request.getUserName()+ " does not exist");
+        if (!user.getPassword().equals(request.getPassword())) throw new InvalidPasswordException("Invalid passwond");
+        user.setLoggedIn(true);
         userRepo.save(user);
         return Mapper.mapLoginToUserResponse(user);
     }
@@ -55,9 +56,9 @@ public class AuthServiceImp implements AuthService {
 
         User user = userRepo.findByUsername(request.getUsername());
 
-        if (user == null) throw new UserNotFoundException(STR."User with \{request.getUsername()} does not exist");
+        if (user == null) throw new UserNotFoundException("User with " + request.getUsername() + " does not exist");
 
-        user.setIsLoggedIn(false);
+        user.setLoggedIn(false);
 
         return Mapper.mapLogoutToUserResponse(user);
     }

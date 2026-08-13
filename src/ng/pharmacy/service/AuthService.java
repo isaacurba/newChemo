@@ -10,6 +10,6 @@ import ng.pharmacy.exceptions.InvalidPasswordException;
 
 public interface AuthService {
     RegisterChemistResponse registerChemist(RegisterChemistRequest request);
-    LoginChemistResponse loginChemist(LoginChemistRequest request) throws InvalidPasswordException;
+    LoginChemistResponse loginChemist(LoginChemistRequest request);
     LogoutChemistResponse logoutChemist(LogoutChemistRequest request);
 }

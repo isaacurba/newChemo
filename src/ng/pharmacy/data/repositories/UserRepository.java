@@ -1,15 +1,9 @@
 package ng.pharmacy.data.repositories;
 import ng.pharmacy.data.models.User;
+import org.springframework.data.mongodb.repository.MongoRepository;
 
 import java.util.List;
 
-public interface UserRepository {
-
-    User save(User user);
-    User findById(int id);
-    List<User> findAll();
+public interface UserRepository extends MongoRepository<User, String> {
     User findByUsername(String username);
-    void deleteById(int id);
-    int count();
-    void clear();
 }

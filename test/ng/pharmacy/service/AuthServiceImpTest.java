@@ -1,6 +1,5 @@
 package ng.pharmacy.service;
 
-import ng.pharmacy.data.repositories.UserRepoImpl;
 import ng.pharmacy.data.repositories.UserRepository;
 import ng.pharmacy.dto.request.authServiceRequests.LoginChemistRequest;
 import ng.pharmacy.dto.request.authServiceRequests.LogoutChemistRequest;
@@ -24,11 +23,10 @@ class AuthServiceImplTest {
 
     @BeforeEach
     public void setUp() {
-        userRepo = new UserRepoImpl();
+        userRepo = new UserRepository();
         authService = new AuthServiceImp(userRepo);
         request = new RegisterChemistRequest();
-        userRepo.clear();
-
+        userRepo.deleteAll();
     }
 
     @Test

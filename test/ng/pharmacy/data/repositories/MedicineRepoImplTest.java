@@ -8,7 +8,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class MedicineRepoImplTest {
+public class MedicineRepoImplTest {
 
     private MedicineRepo medicineRepo;
     private Medicine medicine;
@@ -66,7 +66,6 @@ class MedicineRepoImplTest {
     public void findMedicineThatDoesNotExistReturnsNull_Test() {
 
         Medicine found = medicineRepo.findById(1);
-
         assertNull(found);
     }
 
@@ -90,8 +89,6 @@ class MedicineRepoImplTest {
     }
 
 
-    // ⭐ NEW/CHANGED
-    // Search should return a LIST because multiple medicines can match.
     @Test
     public void create1MedicineSearchByBrandName_Test() {
 
@@ -108,8 +105,6 @@ class MedicineRepoImplTest {
     }
 
 
-    // ⭐ NEW/CHANGED
-    // "Pa" can match multiple medicines.
     @Test
     public void create2MedicinesSearchByBrandNameReturns2_Test() {
 
@@ -130,8 +125,6 @@ class MedicineRepoImplTest {
     }
 
 
-    // ⭐ NEW/CHANGED
-    // No match should return an EMPTY LIST, not null.
     @Test
     public void searchForMedicineBrandThatDoesNotExistReturnsEmptyList_Test() {
 
@@ -140,9 +133,6 @@ class MedicineRepoImplTest {
         assertTrue(found.isEmpty());
     }
 
-
-    // ⭐ NEW/CHANGED
-    // Generic name search also returns a LIST.
     @Test
     public void create1MedicineSearchByGenericName_Test() {
 
@@ -158,9 +148,6 @@ class MedicineRepoImplTest {
         assertEquals("Panadol", found.get(0).getBrandName());
     }
 
-
-    // ⭐ NEW/CHANGED
-    // Multiple medicines can match the generic name.
     @Test
     public void create2MedicinesSearchByGenericNameReturns2_Test() {
 
@@ -182,8 +169,7 @@ class MedicineRepoImplTest {
     }
 
 
-    // ⭐ NEW/CHANGED
-    // No matching generic name returns an empty list.
+
     @Test
     public void searchForMedicineGenericNameThatDoesNotExistReturnsEmptyList_Test() {
 
@@ -194,8 +180,6 @@ class MedicineRepoImplTest {
     }
 
 
-    // ⭐ NEW
-    // Search should not care about uppercase/lowercase.
     @Test
     public void searchByBrandNameIsCaseInsensitive_Test() {
 
