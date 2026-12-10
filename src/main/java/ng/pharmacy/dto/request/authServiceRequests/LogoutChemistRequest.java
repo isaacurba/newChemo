@@ -6,6 +6,6 @@ import jakarta.validation.constraints.NotBlank;
 @Data
 public class LogoutChemistRequest {
     @NotBlank
-    private String username;
+    private String userName;
 
 }

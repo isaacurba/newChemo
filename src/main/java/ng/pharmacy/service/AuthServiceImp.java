@@ -67,7 +67,7 @@ public class AuthServiceImp implements AuthService {
         boolean passwordMatches = legacyPassword
                 ? storedPassword != null && storedPassword.equals(request.getPassword())
                 : storedPassword != null && passwordEncoder.matches(request.getPassword(), storedPassword);
-        if (!passwordMatches) throw new InvalidPasswordException("Invalid password");
+        if (!passwordMatches) throw new InvalidPasswordException("Invalid email or password");
 
         if (legacyPassword) user.setPassword(passwordEncoder.encode(request.getPassword()));
         user.setLoggedIn(true);
@@ -79,7 +79,7 @@ public class AuthServiceImp implements AuthService {
     public LogoutChemistResponse logoutChemist(LogoutChemistRequest request) {
         if (request == null) throw new InvalidRequestException("Username is required");
 
-        String username = normalizeUsername(request.getUsername());
+        String username = normalizeUsername(request.getUserName());
         User user = userRepo.findByUsername(username);
 
         if (user == null) throw new UserNotFoundException("User " + username + " does not exist");

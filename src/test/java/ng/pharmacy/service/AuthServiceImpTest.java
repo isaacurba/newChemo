@@ -101,7 +101,7 @@ class AuthServiceImpTest {
         when(userRepo.findByUsername("chemist1")).thenReturn(user);
         when(userRepo.save(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
         LogoutChemistRequest request = new LogoutChemistRequest();
-        request.setUsername(" CHEMIST1 ");
+        request.setUserName(" CHEMIST1 ");
 
         var response = authService.logoutChemist(request);
 
