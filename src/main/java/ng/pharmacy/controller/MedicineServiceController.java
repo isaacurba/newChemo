@@ -9,6 +9,8 @@ import ng.pharmacy.dto.response.medicineServiceResponse.SearchMedicineByBrandNam
 import ng.pharmacy.dto.response.medicineServiceResponse.SearchMedicineByGenericNameResponse;
 import ng.pharmacy.dto.response.medicineServiceResponse.ViewMedicineDetailsResponse;
 import ng.pharmacy.service.MedicineService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -30,8 +32,9 @@ public class MedicineServiceController {
     }
 
     @PostMapping("/add-drug")
-    public AddMedicineResponse addMedicine(@Valid @RequestBody AddMedicineRequest request) {
-        return medicineService.addMedicine(request);
+    public ResponseEntity<AddMedicineResponse> addMedicine(@Valid @RequestBody AddMedicineRequest request) {
+        AddMedicineResponse response = medicineService.addMedicine(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @GetMapping("/search-brand-name")
